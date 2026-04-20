@@ -18,4 +18,5 @@ export const en = {
   design: { color: 'Accent', background: 'Background', mode: 'Render Mode', wireframe: 'Wireframe', mesh: 'Mesh', hangar: 'Hangar', sky: 'Sky', void: 'Void' },
   lang: { switch: 'עברית' },
 } as const;
-export type Dict = typeof en;
+type Widen<T> = T extends string ? string : { -readonly [K in keyof T]: Widen<T[K]> };
+export type Dict = Widen<typeof en>;
